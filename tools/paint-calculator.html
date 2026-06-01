@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paint Calculator - Estimate Gallons and Cost</title>
+  <meta name="description" content="Use this free paint calculator to estimate wall area, gallons of paint, and paint cost for an interior room.">
+  <link rel="canonical" href="https://yourdomain.com/tools/paint-calculator.html">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/main.js"></script>
+  <script defer src="../assets/calculators.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How many square feet does one gallon of paint cover?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Many interior paints cover about 300 to 400 square feet per gallon for one coat, but coverage depends on the paint, surface texture, color change, and application method."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I buy extra paint?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It is usually smart to add about 10 percent extra for touch-ups, waste, and surface variation."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="../index.html">HomeMeasureTools</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../tools.html" aria-current="page">Tools</a>
+        <a href="../guides.html">Guides</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <p class="breadcrumbs"><a href="../index.html">Home</a> / <a href="../tools.html">Tools</a> / Paint Calculator</p>
+      <div class="tool-layout">
+        <article class="content">
+          <h1>Paint Calculator</h1>
+          <p class="lede">Estimate how many gallons of paint you need for a rectangular room, including doors, windows, coats, coverage, and price.</p>
+
+          <form class="calculator" data-calculator="paint">
+            <div class="form-grid">
+              <div class="field">
+                <label for="length">Room length (ft)</label>
+                <input id="length" name="length" type="number" min="0" step="0.01" value="12" required>
+              </div>
+              <div class="field">
+                <label for="width">Room width (ft)</label>
+                <input id="width" name="width" type="number" min="0" step="0.01" value="12" required>
+              </div>
+              <div class="field">
+                <label for="height">Wall height (ft)</label>
+                <input id="height" name="height" type="number" min="0" step="0.01" value="8" required>
+              </div>
+              <div class="field">
+                <label for="coats">Number of coats</label>
+                <input id="coats" name="coats" type="number" min="1" step="1" value="2" required>
+              </div>
+              <div class="field">
+                <label for="doors">Doors</label>
+                <input id="doors" name="doors" type="number" min="0" step="1" value="1">
+              </div>
+              <div class="field">
+                <label for="windows">Windows</label>
+                <input id="windows" name="windows" type="number" min="0" step="1" value="2">
+              </div>
+              <div class="field">
+                <label for="coverage">Coverage per gallon (sq ft)</label>
+                <input id="coverage" name="coverage" type="number" min="1" step="1" value="350" required>
+              </div>
+              <div class="field">
+                <label for="price">Price per gallon ($)</label>
+                <input id="price" name="price" type="number" min="0" step="0.01" value="38">
+              </div>
+            </div>
+            <div class="actions">
+              <button class="button" type="submit">Calculate paint</button>
+            </div>
+            <div class="result" data-result hidden></div>
+          </form>
+
+          <h2>Paint calculator formula</h2>
+          <p>The calculator estimates wall area, subtracts common door and window allowances, multiplies by the number of coats, and divides by paint coverage.</p>
+          <p><strong>Formula:</strong> gallons = ((2 x (length + width) x height - openings) x coats) / coverage.</p>
+
+          <h2>Example</h2>
+          <p>For a 12 ft by 12 ft room with 8 ft walls, 1 door, 2 windows, and 2 coats, the calculator estimates about 807 square feet of coated wall area before adding the recommended extra paint.</p>
+
+          <h2>Common paint coverage</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Paint type</th><th>Typical coverage</th><th>Planning note</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Interior wall paint</td><td>300-400 sq ft per gallon</td><td>Use the label value when available.</td></tr>
+                <tr><td>Primer</td><td>200-300 sq ft per gallon</td><td>Porous surfaces may need more.</td></tr>
+                <tr><td>Textured surfaces</td><td>Lower than smooth walls</td><td>Add extra for rough texture.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <section class="faq">
+            <h2>Paint calculator FAQ</h2>
+            <details>
+              <summary>Does this calculator include ceilings?</summary>
+              <p>No. This calculator is for wall paint. For a ceiling, multiply room length by room width and divide by the paint coverage.</p>
+            </details>
+            <details>
+              <summary>Why does the calculator round up gallons?</summary>
+              <p>Paint is normally purchased by container size, and a small extra amount helps with touch-ups and coverage differences.</p>
+            </details>
+          </section>
+        </article>
+
+        <aside class="sidebar">
+          <div class="ad-slot">Advertisement space</div>
+          <div class="card">
+            <h2>Related guides</h2>
+            <p><a href="../guides/how-much-paint-do-i-need.html">How Much Paint Do I Need?</a></p>
+          </div>
+          <div class="card">
+            <h2>More tools</h2>
+            <p><a href="tile-calculator.html">Tile Calculator</a></p>
+            <p><a href="concrete-calculator.html">Concrete Calculator</a></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>HomeMeasureTools</strong><p>Free calculators and plain-English guides for home project planning.</p></div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="../privacy-policy.html">Privacy</a>
+        <a href="../terms.html">Terms</a>
+        <a href="../disclaimer.html">Disclaimer</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
